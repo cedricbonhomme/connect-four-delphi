@@ -1,0 +1,32 @@
+image: alpine/edge
+oauth: pages.sr.ht/PAGES:RW
+packages:
+  - hut
+environment:
+  site: cedric.srht.site
+  path: connect-four-delphi
+sources:
+  - https://git.sr.ht/~cedric/connect-four-delphi
+tasks:
+  - only-main: |
+      if [ "${GIT_REF:-refs/heads/main}" != "refs/heads/main" ]; then
+        complete-build
+      fi
+  - package: |
+      cd connect-four-delphi
+      mkdir -p ../public/sons
+      cp -r web/. ../public/
+      for f in drop.wav STUPID.WAV VICTORY.WAV rire.wav COWARD.WAV BYEBYE.WAV Salut.wav; do
+        cp "sons/$f" ../public/sons/
+      done
+      sed -i 's#<meta name="sounds" content="../sons/">#<meta name="sounds" content="sons/">#' ../public/index.html
+      grep -q '<meta name="sounds" content="sons/">' ../public/index.html
+      cd ../public
+      tar -cvz . > ../site.tar.gz
+  - upload: |
+      # Publish into $site/$path/ only, never over the rest of the site.
+      if ! hut pages publish --help 2>&1 | grep -q -- '--site-path'; then
+        echo "This hut has no --site-path option: refusing to replace the whole site." >&2
+        exit 1
+      fi
+      hut pages publish -d "$site" --site-path "$path" site.tar.gz

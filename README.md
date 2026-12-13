@@ -21,6 +21,8 @@ inside the compiled `.dcu` files (see [Dating](#dating-the-project)).
 
 ## Play it in your browser
 
+Play it online: **https://cedric.srht.site/connect-four-delphi/**
+
 `web/index.html` is a browser version of the game. It reproduces the 2003 window
 (same layout, bitmaps, sounds and French messages) on a small retro desktop. Serve the
 repository folder and open `web/`:
@@ -30,6 +32,9 @@ python3 -m http.server 8000     # then open http://localhost:8000/web/
 ```
 
 Opening `web/index.html` directly from disk also works in most browsers.
+
+The online copy is deployed to Sourcehut Pages by `.build.yml` on every push to `main`
+(builds.sr.ht). It publishes `web/` and the sounds under `/connect-four-delphi/` only.
 
 Double-click the icon, then choose **Fichier → Nouveau jeu**. The keys `1`–`7` also play a
 column. The game rules and messages follow the original code. Bugs 1, 2, 5 and 6 below are
