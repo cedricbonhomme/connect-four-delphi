@@ -4,7 +4,7 @@ packages:
   - hut
 environment:
   site: cedric.srht.site
-  path: connect-four-delphi
+  path: /connect-four-delphi
 sources:
   - https://git.sr.ht/~cedric/connect-four-delphi
 tasks:
@@ -25,8 +25,8 @@ tasks:
       tar -cvz . > ../site.tar.gz
   - upload: |
       # Publish into $site/$path/ only, never over the rest of the site.
-      if ! hut pages publish --help 2>&1 | grep -q -- '--site-path'; then
-        echo "This hut has no --site-path option: refusing to replace the whole site." >&2
+      if ! hut pages publish --help 2>&1 | grep -q -- '--subdirectory'; then
+        echo "This hut has no --subdirectory option: refusing to replace the whole site." >&2
         exit 1
       fi
-      hut pages publish -d "$site" --site-path "$path" site.tar.gz
+      hut pages publish -d "$site" --subdirectory "$path" site.tar.gz
