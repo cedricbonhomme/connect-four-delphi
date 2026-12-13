@@ -226,3 +226,21 @@ inside the `.dcu` files for the files it adds:
 The main game existed before 29 May. It is committed at its **last-saved** time because
 earlier dates for it are unknown. Images, sounds and project files have no timestamps of
 their own, so they go into the same commit.
+
+## License
+
+Copyright (C) 2003 Cédric Bonhomme
+
+The source code, forms, project files, bitmaps and tools in this repository are free
+software: you can redistribute them and/or modify them under the terms of the
+**GNU General Public License** as published by the Free Software Foundation, either
+version 3 of the License, or (at your option) any later version
+(SPDX: `GPL-3.0-or-later`). See [`LICENSE`](LICENSE).
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+**Exception: the sound files in `sons/` are not covered by this license.** Several are
+from Team17's *Worms* games, and `rire.wav` comes from another third-party collection.
+They belong to their respective owners and are included only to keep the 2003 project
+complete.
