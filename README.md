@@ -19,6 +19,25 @@ inside the compiled `.dcu` files (see [Dating](#dating-the-project)).
 ![Yellow piece](docs/images/jaune.png)
 ![Red piece](docs/images/rouge.png)
 
+## Play it in your browser
+
+`web/index.html` is a browser version of the game. It reproduces the 2003 window
+(same layout, bitmaps, sounds and French messages) on a small retro desktop. Serve the
+repository folder and open `web/`:
+
+```sh
+python3 -m http.server 8000     # then open http://localhost:8000/web/
+```
+
+Opening `web/index.html` directly from disk also works in most browsers.
+
+Double-click the icon, then choose **Fichier → Nouveau jeu**. The keys `1`–`7` also play a
+column. The game rules and messages follow the original code. Bugs 1, 2, 5 and 6 below are
+fixed: a bad number of games shows the error message, each win is announced once, the
+score is hidden after a match, and names are limited to 15 characters as you type. A
+draw in a match is now announced (the original reset the board silently). The four sounds
+that never existed are silent, and the speaker icon in the taskbar mutes the rest.
+
 ---
 
 ## Contents
@@ -34,6 +53,7 @@ inside the compiled `.dcu` files (see [Dating](#dating-the-project)).
 | `Unit3.pas` / `.dfm` / `.dcu` | `TAboutBox3`, the rules window (*Règles du jeu*) |
 | `IMAGES/` | `CADRE.BMP` (empty cell), `JAUNE.BMP` (yellow), `ROUGE.BMP` (red): 50×50 bitmaps |
 | `sons/` | WAV sound effects |
+| `web/` | Browser version of the game (`index.html` and 1× PNG versions of the bitmaps in `assets/`) |
 | `docs/forms/` | The binary `.dfm` forms decoded to readable text (generated) |
 | `docs/images/` | PNG versions of the bitmaps and icon (generated) |
 | `tools/` | Python scripts used for the analysis (see [Tools](#tools)) |
@@ -229,7 +249,7 @@ their own, so they go into the same commit.
 
 Copyright (C) 2003 Cédric Bonhomme
 
-The source code, forms, project files, bitmaps and tools in this repository are free
+The source code, forms, project files, bitmaps, tools and web version in this repository are free
 software: you can redistribute them and/or modify them under the terms of the
 **GNU General Public License** as published by the Free Software Foundation, either
 version 3 of the License, or (at your option) any later version

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puissance 4</title>
+<meta name="claude:search" content="A playable browser version of Puissance 4, a two-player Connect Four game first written in Delphi 4 in 2003. Two players take turns dropping yellow and red pieces into a 7×6 grid, alone or in a match of several games. The window and its French messages are shown on a retro desktop in the style of a late-1990s PC.">
+<!-- Where the WAV files are, relative to this page. In the repository they are in ../sons/ -->
+<meta name="sounds" content="../sons/">
+<link rel="icon" href="assets/icon.png">
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#008080,#00494d);--face:#c0c0c0;--hi:#fff;--lo:#808080;--dk:#0a0a0a;--lt:#dfdfdf;--sel:#000080}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:#000;font:11px/1.25 "Microsoft Sans Serif","MS Sans Serif",Arial,"Liberation Sans",Helvetica,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+
+/* desktop */
+.icon{position:absolute;left:14px;top:14px;width:80px;padding:4px 2px;border:0;background:none;color:#fff;text-align:center;cursor:default}
+.icon img{display:block;width:32px;height:32px;margin:0 auto 4px;image-rendering:pixelated}
+.icon span{padding:0 2px;outline:1px dotted transparent}
+.icon:focus{outline:none}.icon:focus span{background:var(--sel);outline-color:#fff}
+.note{position:absolute;right:14px;top:14px;max-width:260px;color:#fff;font-size:13px;line-height:1.4;text-align:right;opacity:.9}
+.note a{color:#fff}
+
+/* 3D bevels */
+.out{box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--lt),inset -2px -2px var(--lo),inset 2px 2px var(--hi)}
+.btn{background:var(--face);border:0;padding:0 6px;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--lo),inset 2px 2px var(--lt);cursor:default}
+.btn:active:not(:disabled){box-shadow:inset 1px 1px var(--dk),inset -1px -1px var(--hi),inset 2px 2px var(--lo),inset -2px -2px var(--lt);padding:2px 4px 0 8px}
+.btn:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+.btn:disabled{color:var(--lo);text-shadow:1px 1px var(--hi)}
+.field{background:#fff;border:0;padding:3px 4px;box-shadow:inset 1px 1px var(--lo),inset -1px -1px var(--hi),inset 2px 2px var(--dk),inset -2px -2px var(--lt);outline:none;user-select:text;-webkit-user-select:text}
+.field:disabled{color:var(--lo)}
+.panel{position:absolute;background:var(--face);box-shadow:inset -1px -1px var(--lo),inset 1px 1px var(--hi)}
+.panel2{position:absolute;box-shadow:inset 1px 1px var(--lo),inset -1px -1px var(--hi),inset 2px 2px var(--hi),inset -2px -2px var(--lo)}
+.abs{position:absolute}
+
+/* stage + windows */
+#stage{position:absolute;left:50%;top:calc((100% - 28px)/2);width:699px;height:538px;transform:translate(-50%,-50%) scale(var(--s,1))}
+.win{position:absolute;background:var(--face);padding:4px;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--lt),inset -2px -2px var(--lo),inset 2px 2px var(--hi)}
+#win{inset:0}
+.tb{display:flex;align-items:center;gap:3px;height:18px;padding:0 2px 0 3px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:bold}
+.tb.off{background:linear-gradient(90deg,#808080,#b5b5b5);color:#c0c0c0}
+.tb img{width:16px;height:16px;image-rendering:pixelated}
+.tb span{flex:1;white-space:nowrap;overflow:hidden}
+.tb .btn{width:16px;height:14px;padding:0;font:bold 9px/14px Tahoma,sans-serif;color:#000}
+.tb .btn:active{padding:1px 0 0 1px}
+.tb .x{margin-left:2px}
+
+/* menu */
+.mb{display:flex;height:20px;padding:1px 0;position:relative;z-index:5}
+.mb>div{position:relative}
+.mi{height:18px;padding:0 6px;border:0;background:none;cursor:default}
+.mi[aria-expanded=true]{background:var(--sel);color:#fff}
+.mi:focus-visible{outline:1px dotted #000}
+.dd{position:absolute;left:0;top:19px;min-width:150px;padding:3px;background:var(--face);display:flex;flex-direction:column}
+.dd button{border:0;background:none;text-align:left;padding:3px 20px;cursor:default;white-space:nowrap}
+.dd button:hover:not(:disabled),.dd button:focus-visible{background:var(--sel);color:#fff;outline:none}
+.dd button:disabled{color:var(--lo);text-shadow:1px 1px var(--hi)}
+u{text-decoration:underline}
+
+#client{position:absolute;left:4px;right:4px;top:42px;bottom:4px}
+
+/* game panel */
+.cell{position:absolute;width:50px;height:50px;image-rendering:pixelated}
+.col{position:absolute;top:24px;width:33px;height:33px}
+
+/* setup panel combobox */
+.combo{position:absolute;width:137px;height:21px}
+.combo .field{width:100%;height:100%;padding-right:20px}
+.combo .arrow{position:absolute;right:2px;top:2px;width:16px;height:17px;padding:0;font-size:8px}
+.combo ul{position:absolute;left:0;right:0;top:21px;margin:0;padding:0;list-style:none;background:#fff;border:1px solid #000;z-index:3}
+.combo li{padding:1px 3px;cursor:default}
+.combo li:hover,.combo li.on{background:var(--sel);color:#fff}
+.chk{position:absolute;display:flex;align-items:center;justify-content:space-between;width:81px;height:17px;white-space:nowrap}
+.chk input{appearance:none;-webkit-appearance:none;width:13px;height:13px;margin:0;background:#fff;box-shadow:inset 1px 1px var(--lo),inset -1px -1px var(--hi),inset 2px 2px var(--dk),inset -2px -2px var(--lt);display:grid;place-content:center}
+.chk input:checked::after{content:"";width:7px;height:7px;background:no-repeat center/7px 7px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cpath d='M0 2v3l2 2 5-5V-1L2 4z'/%3E%3C/svg%3E")}
+.chk input:focus-visible+span{outline:1px dotted #000}
+
+/* dialogs */
+#layer{position:absolute;inset:0;display:grid;place-items:center;z-index:20}
+.dlg{position:relative;min-width:120px;max-width:560px}
+.dc{position:relative}
+.mt{margin:0;padding:18px 18px 14px;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
+.bt{display:flex;justify-content:center;padding:0 12px 10px}
+.bt .btn{width:75px;height:23px}
+.box{position:relative}
+.box .abs{white-space:nowrap}
+.rules{padding:8px 0 0}
+.rules .panel2{position:relative;margin:0 4px;padding:14px 8px 12px}
+.rules h2{margin:0 0 18px;text-align:center;color:red;font-style:italic;font-weight:bold;font-size:16px;line-height:20px;text-decoration:underline}
+.rules p{margin:0 0 10px;white-space:pre-wrap}
+
+/* taskbar */
+.task{position:absolute;left:0;right:0;bottom:0;height:28px;display:flex;align-items:center;gap:4px;padding:2px 2px 0;background:var(--face);box-shadow:inset 0 1px var(--lt),inset 0 2px var(--hi)}
+.task .btn{height:22px;display:flex;align-items:center;gap:4px;font-weight:bold}
+.task .app{font-weight:normal;width:160px;justify-content:flex-start}
+.task .app.on{box-shadow:inset 1px 1px var(--dk),inset -1px -1px var(--hi),inset 2px 2px var(--lo),inset -2px -2px var(--lt);background:repeating-conic-gradient(var(--hi) 0 25%,var(--face) 0 50%) 0 0/2px 2px;font-weight:bold}
+.task img{width:16px;height:16px;image-rendering:pixelated}
+.tray{margin-left:auto;height:22px;display:flex;align-items:center;gap:6px;padding:0 8px 0 4px;box-shadow:inset 1px 1px var(--lo),inset -1px -1px var(--hi)}
+.tray button{border:0;background:none;padding:0;width:18px;height:18px;display:grid;place-items:center;cursor:default}
+.tray button:focus-visible{outline:1px dotted #000}
+.tray svg{width:16px;height:16px}
+</style>
+</head>
+<body>
+
+<button class="icon" id="exe" title="Double-cliquer pour lancer">
+  <img src="assets/icon.png" alt=""><span>Puissance 4</span>
+</button>
+<p class="note" id="note">Puissance 4, a Connect Four game written in Delphi 4 in May 2003 and rebuilt for the browser.<br>Double-click the icon to start, then choose <b>Fichier → Nouveau jeu</b>.</p>
+
+<div id="stage">
+  <div class="win" id="win" hidden>
+    <div class="tb" id="tb">
+      <img src="assets/icon.png" alt=""><span>Puissance 4</span>
+      <button class="btn" id="min" aria-label="Réduire">_</button>
+      <button class="btn" aria-label="Agrandir" disabled>□</button>
+      <button class="btn x" id="close" aria-label="Fermer">✕</button>
+    </div>
+    <div class="mb" id="menubar">
+      <div>
+        <button class="mi" aria-haspopup="true" aria-expanded="false" data-m="m1"><u>F</u>ichier</button>
+        <div class="dd out" id="m1" role="menu" hidden>
+          <button role="menuitem" id="nouveau"><u>N</u>ouveau jeu</button>
+          <button role="menuitem" id="mort" disabled><u>M</u>ort subite</button>
+          <button role="menuitem" id="quitter"><u>Q</u>uitter</button>
+        </div>
+      </div>
+      <div>
+        <button class="mi" aria-haspopup="true" aria-expanded="false" data-m="m2"><u>A</u>ide</button>
+        <div class="dd out" id="m2" role="menu" hidden>
+          <button role="menuitem" id="regles"><u>R</u>ègles du jeu</button>
+          <button role="menuitem" id="apropos"><u>A</u> propos</button>
+        </div>
+      </div>
+    </div>
+    <div id="client">
+      <!-- PANINIT -->
+      <div class="panel" id="init" style="left:132px;top:72px;width:441px;height:297px" hidden>
+        <label class="abs" for="n1" style="left:8px;top:64px">Nom du joueur 1 :</label>
+        <label class="abs" for="n2" style="left:8px;top:104px">Nom du joueur 2 :</label>
+        <img class="abs" src="assets/icon.png" alt="" style="left:400px;top:8px;width:32px;height:32px;image-rendering:pixelated">
+        <div class="combo" style="left:112px;top:64px"><input class="field" id="n1" maxlength="15" autocomplete="off"><button class="btn arrow" tabindex="-1" aria-label="Choisir un nom">▼</button></div>
+        <div class="combo" style="left:112px;top:104px"><input class="field" id="n2" maxlength="15" autocomplete="off"><button class="btn arrow" tabindex="-1" aria-label="Choisir un nom">▼</button></div>
+        <label class="chk" style="left:8px;top:144px"><span>Manche ?</span><input type="checkbox" id="chk"></label>
+        <input class="field abs" id="nb" style="left:112px;top:144px;width:137px;height:21px" value="Entrer le nombre de parties" disabled inputmode="numeric" maxlength="27">
+        <button class="btn abs" id="valider" style="left:8px;top:264px;width:105px;height:25px"><u>V</u>alider</button>
+        <button class="btn abs" id="reinit" style="left:128px;top:264px;width:105px;height:25px"><u>R</u>éinitialiser</button>
+      </div>
+      <!-- PANJEU -->
+      <div class="panel" id="jeu" style="left:40px;top:32px;width:585px;height:433px" hidden>
+        <div class="abs" id="l3" style="left:8px;top:8px" aria-live="polite"></div>
+        <div class="abs" id="l4" style="left:8px;top:384px" hidden>Score :</div>
+        <div class="abs" id="l5" style="left:8px;top:400px" hidden></div>
+        <div id="cols"></div>
+        <div id="cells"></div>
+      </div>
+    </div>
+  </div>
+  <div id="layer" hidden></div>
+</div>
+
+<div class="task">
+  <button class="btn" tabindex="-1"><img src="assets/icon.png" alt="">Démarrer</button>
+  <button class="btn app" id="taskapp" hidden><img src="assets/icon.png" alt="">Puissance 4</button>
+  <div class="tray">
+    <button id="mute" aria-label="Couper le son" aria-pressed="false" title="Volume">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="#000"/><path id="waves" d="M11 5.5q1.5 2.5 0 5M13 4q2.5 4 0 8" stroke="#000" fill="none"/><path id="cross" d="M11 6l4 4M15 6l-4 4" stroke="#c00" stroke-width="1.5" hidden/></svg>
+    </button>
+    <span title="jeudi 29 mai 2003">21:01</span>
+  </div>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IMG = {n:'assets/cadre.png', j:'assets/jaune.png', r:'assets/rouge.png'};
+
+/* ---------- sound: like sndPlaySound, a new sound stops the previous one ---------- */
+const SND = document.querySelector('meta[name="sounds"]').content;
+// Sounds the 2003 code asks for but that were never in sons/ (debut, Flawless, fatality,
+// "the microsoft sound") are simply silent here.
+const FILES = {drop:'drop.wav', stupid:'STUPID.WAV', victory:'VICTORY.WAV', rire:'rire.wav',
+  coward:'COWARD.WAV', byebye:'BYEBYE.WAV', salut:'Salut.wav'};
+const cache = {};
+let muted = false, current = null;
+try { muted = localStorage.getItem('p4-muted') === '1'; } catch (e) {}
+function snd(name) {
+  if (current) { current.pause(); current = null; }
+  const f = FILES[name];
+  if (!f || muted) return Promise.resolve();
+  const a = cache[name] || (cache[name] = new Audio(SND + f));
+  a.currentTime = 0; current = a;
+  return new Promise(res => { a.onended = res; a.onerror = res; a.play().catch(res); });
+}
+function showMute() {
+  $('#mute').setAttribute('aria-pressed', muted);
+  $('#waves').toggleAttribute('hidden', muted);
+  $('#cross').toggleAttribute('hidden', !muted);
+}
+$('#mute').onclick = () => {
+  muted = !muted; if (muted && current) current.pause();
+  try { localStorage.setItem('p4-muted', muted ? '1' : '0'); } catch (e) {}
+  showMute();
+};
+showMute();
+
+/* ---------- fit the 699×538 window to the screen ---------- */
+const stage = $('#stage');
+function fit() {
+  const w = document.documentElement.clientWidth, h = document.documentElement.clientHeight;
+  const s = Math.min(1, (w - 12) / 699, (h - 28 - 12) / 538);
+  stage.style.setProperty('--s', s.toFixed(3));
+}
+addEventListener('resize', fit); new ResizeObserver(fit).observe(document.documentElement); fit();
+
+/* ---------- dialogs (ShowMessage and the two forms) ---------- */
+const win = $('#win'), layer = $('#layer');
+function dialog(title, body, width) {
+  return new Promise(res => {
+    const d = document.createElement('div');
+    d.className = 'win dlg';
+    d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', title);
+    if (width) d.style.width = width + 'px';
+    d.innerHTML = `<div class="tb"><span>${esc(title)}</span><button class="btn x" aria-label="Fermer">✕</button></div><div class="dc">${body}</div>`;
+    const back = document.activeElement;
+    layer.append(d); layer.hidden = false; win.inert = true; $('#tb').classList.add('off');
+    const close = () => {
+      d.remove();
+      if (!layer.children.length) { layer.hidden = true; win.inert = false; $('#tb').classList.remove('off'); }
+      if (back && back.isConnected && !back.closest('[hidden]')) back.focus();
+      res();
+    };
+    d.querySelector('.ok').onclick = close;
+    d.querySelector('.x').onclick = close;
+    d.addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); close(); } });
+    d.querySelector('.ok').focus();
+  });
+}
+const OK = '<div class="bt"><button class="btn ok">OK</button></div>';
+const msg = text => dialog('Puissance 4', `<p class="mt">${esc(text)}</p>${OK}`);
+
+const aboutBox = () => dialog('A propos', `
+  <div class="box" style="height:213px">
+    <div class="panel2" style="left:8px;top:8px;width:281px;height:161px">
+      <img class="abs" src="assets/icon.png" alt="" style="left:8px;top:8px;width:65px;height:57px;image-rendering:pixelated">
+      <span class="abs" style="left:88px;top:16px">Puissance 4</span>
+      <span class="abs" style="left:88px;top:40px">5.0</span>
+      <span class="abs" style="left:8px;top:80px">programme édité par Kimble</span>
+      <span class="abs" style="left:16px;top:104px">Ce prog est un freeware, toute amélioration est donc la</span>
+      <span class="abs" style="left:8px;top:128px">bien venue.</span>
+    </div>
+    <button class="btn ok abs" style="left:111px;top:180px;width:75px;height:25px">OK</button>
+  </div>`, 306);
+
+const rulesBox = () => dialog('Règles du jeu', `
+  <div class="rules">
+    <div class="panel2">
+      <h2>Règles</h2>
+      <p>Le but de ce jeu est simplement  d'aligner 4 pions, soit horizontalement, soit verticalement,</p>
+      <p>ou encore en diagonale tout en empêchant son advesaire de remporter la victoire.</p>
+      <p>Mais honte à celui qui aura décider d' abandonner ou qui trepassera face à son maître.</p>
+    </div>
+    <div class="bt" style="padding-top:18px"><button class="btn ok">OK</button></div>
+  </div>`, 540);
+
+/* ---------- menus ---------- */
+const menuBtns = [...document.querySelectorAll('.mi')];
+function closeMenus() { menuBtns.forEach(b => { b.setAttribute('aria-expanded', 'false'); $('#' + b.dataset.m).hidden = true; }); }
+function openMenu(b) { closeMenus(); b.setAttribute('aria-expanded', 'true'); const m = $('#' + b.dataset.m); m.hidden = false; }
+menuBtns.forEach(b => {
+  b.onclick = e => { e.stopPropagation(); b.getAttribute('aria-expanded') === 'true' ? closeMenus() : openMenu(b); };
+  b.onmouseenter = () => { if (menuBtns.some(x => x.getAttribute('aria-expanded') === 'true') && b.getAttribute('aria-expanded') !== 'true') openMenu(b); };
+  b.onkeydown = e => { if (e.key === 'ArrowDown') { e.preventDefault(); openMenu(b); $('#' + b.dataset.m).querySelector('button:not(:disabled)').focus(); } };
+});
+document.querySelectorAll('.dd').forEach(m => m.addEventListener('keydown', e => {
+  const items = [...m.querySelectorAll('button:not(:disabled)')], i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  if (e.key === 'Escape') { closeMenus(); menuBtns.find(b => b.dataset.m === m.id).focus(); }
+}));
+document.addEventListener('click', closeMenus);
+const menu = (id, fn) => { $('#' + id).onclick = e => { e.stopPropagation(); closeMenus(); fn(); }; };
+
+/* ---------- combo boxes (Julien, Mathieu) ---------- */
+document.querySelectorAll('.combo').forEach(c => {
+  const input = c.querySelector('input');
+  c.querySelector('.arrow').onclick = e => {
+    e.stopPropagation();
+    const open = c.querySelector('ul'); if (open) { open.remove(); return; }
+    const ul = document.createElement('ul');
+    ul.innerHTML = ['Julien', 'Mathieu'].map(n => `<li class="${n === input.value ? 'on' : ''}">${n}</li>`).join('');
+    ul.onclick = ev => { if (ev.target.tagName === 'LI') { input.value = ev.target.textContent; ul.remove(); input.focus(); } };
+    c.append(ul);
+  };
+});
+document.addEventListener('click', () => document.querySelectorAll('.combo ul').forEach(u => u.remove()));
+
+/* ---------- board ---------- */
+const init = $('#init'), jeu = $('#jeu'), n1 = $('#n1'), n2 = $('#n2'), chk = $('#chk'), nb = $('#nb');
+const l3 = $('#l3'), l4 = $('#l4'), l5 = $('#l5'), mort = $('#mort');
+const PROMPT = 'Entrer le nombre de parties';
+const cells = [];   // cells[c][r], c = 0..6 left to right, r = 0..5 bottom to top
+let board, heights, turn = 0, players = [], manches = 0, partjou = 0, busy = false;
+
+$('#cells').innerHTML = Array.from({length: 42}, (_, i) => {
+  const c = i % 7, r = Math.floor(i / 7);
+  return `<img class="cell" data-c="${c}" data-r="${r}" src="${IMG.n}" alt="" style="left:${136 + 48 * c}px;top:${312 - 48 * r}px">`;
+}).join('');
+document.querySelectorAll('.cell').forEach(img => { const {c, r} = img.dataset; (cells[c] = cells[c] || [])[r] = img; });
+$('#cols').innerHTML = Array.from({length: 7}, (_, c) =>
+  `<button class="btn col" data-c="${c}" style="left:${144 + 48 * c}px" aria-label="Colonne ${c + 1}">${c + 1}</button>`).join('');
+$('#cols').onclick = e => { const b = e.target.closest('.col'); if (b) play(+b.dataset.c); };
+
+function clearBoard() {
+  board = Array.from({length: 7}, () => Array(6).fill('n'));
+  heights = Array(7).fill(0);
+  cells.flat().forEach(img => { img.src = IMG.n; });
+}
+clearBoard();
+
+function wins(c, r, col) {
+  const at = (x, y) => x >= 0 && x < 7 && y >= 0 && y < 6 && board[x][y] === col;
+  return [[1, 0], [0, 1], [1, 1], [1, -1]].some(([dx, dy]) => {
+    let n = 1;
+    for (let k = 1; at(c + dx * k, r + dy * k); k++) n++;
+    for (let k = 1; at(c - dx * k, r - dy * k); k++) n++;
+    return n >= 4;
+  });
+}
+
+const score = () => { l5.textContent = `${players[0].nom} : ${players[0].v} - ${players[1].nom} : ${players[1].v}`; };
+
+/* back to the starting screen, with the original parameters */
+function setup() {
+  jeu.hidden = true; init.hidden = false;
+  n1.value = ''; n2.value = '';
+  mort.disabled = true;
+  chk.checked = false; nb.value = PROMPT; nb.disabled = true;
+  l4.hidden = true; l5.hidden = true; l5.textContent = '';
+}
+
+/* ---------- setup panel ---------- */
+chk.onchange = () => {
+  nb.disabled = !chk.checked; nb.value = PROMPT;
+  if (chk.checked) { nb.focus(); nb.select(); }
+};
+nb.onfocus = () => { if (nb.value === PROMPT) nb.select(); };
+$('#reinit').onclick = () => { n1.value = ''; n2.value = ''; chk.checked = false; nb.value = PROMPT; nb.disabled = true; };
+[n1, n2, nb].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); validate(); } }));
+$('#valider').onclick = validate;
+
+async function validate() {
+  if (busy) return;
+  const a = n1.value, b = n2.value;
+  if (!a || !b) return msg('Vous devez taper un nom.');
+  if (a === b) return msg('Les deux noms doivent être différents.');
+  let m = 0;
+  if (chk.checked) {
+    m = /^\s*\d{1,2}\s*$/.test(nb.value) ? parseInt(nb.value, 10) : 0;
+    if (m < 1 || m > 99) return msg('Le nombre de parties doit être compris entre 1 et 99.');
+  }
+  busy = true;
+  snd('debut');
+  players = [{nom: a, v: 0}, {nom: b, v: 0}];
+  manches = m; partjou = 0; turn = 0;
+  clearBoard();
+  l3.textContent = '';
+  l4.hidden = l5.hidden = !m; if (m) score();
+  init.hidden = true; jeu.hidden = false; mort.disabled = false;
+  await msg(a + ', à toi de commencer');
+  l3.textContent = a + ' à toi de jouer';
+  busy = false;
+}
+
+/* ---------- playing ---------- */
+async function play(c) {
+  if (busy || jeu.hidden || !layer.hidden) return;
+  busy = true;
+  try {
+    if (heights[c] >= 6) { snd('stupid'); await msg("T'as pas vu que la colonne est pleine !"); return; }
+    const r = heights[c]++, col = turn ? 'r' : 'j';
+    board[c][r] = col;
+    const img = cells[c][r];
+    img.src = IMG[col];
+    snd('drop');
+    if (wins(c, r, col)) await won();
+    else if (heights.every(h => h === 6)) await draw();
+    else nextTurn();
+  } finally { busy = false; }
+}
+
+function nextTurn() { turn = 1 - turn; l3.textContent = players[turn].nom + ', à toi de jouer'; }
+
+async function won() {
+  const w = players[turn], l = players[1 - turn];
+  if (!manches) {
+    l3.textContent = 'Vive ' + w.nom;
+    snd('victory'); await msg(w.nom + ' a gagné !');
+    snd('rire'); await msg(l.nom + ' est trop nul !');
+    return setup();
+  }
+  w.v++;
+  await nextGame(() => { snd('victory'); return msg(w.nom + ' tu as gagné ' + w.v + ' partie(s).'); });
+}
+
+async function draw() {
+  if (!manches) { await msg('Egalité !'); return setup(); }
+  await nextGame(() => msg('Egalité !'));
+}
+
+/* match mode: next game (the loser starts), or the final verdict */
+async function nextGame(announce) {
+  partjou++;
+  clearBoard();
+  if (partjou < manches) { await announce(); score(); nextTurn(); return; }
+  await msg('Vous avez joué ' + manches + ' parties.');
+  const [a, b] = players;
+  if (a.v !== b.v) {
+    const [w, l] = a.v > b.v ? [a, b] : [b, a];
+    snd('flawless'); await msg(w.nom + ' tu as gagné le droit de jouer contre un adversaire à ta taille.');
+    snd('fatality'); await msg(l.nom + " que la honte s'abatte sur toi.");
+  } else {
+    await msg("Bravo, vous avez réussi à trouver l'équilibre. Try again...");
+  }
+  setup();
+}
+
+/* keyboard: 1 to 7 play a column */
+document.addEventListener('keydown', e => {
+  if (win.hidden || jeu.hidden || !layer.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (/^[1-7]$/.test(e.key) && !/INPUT/.test(document.activeElement.tagName)) { e.preventDefault(); play(+e.key - 1); }
+});
+
+/* ---------- menu commands ---------- */
+menu('nouveau', () => { if (!busy) setup(); });
+menu('mort', async () => {
+  if (busy || jeu.hidden) return;
+  busy = true;
+  snd('coward');
+  await msg("T'as du sang de poulet " + players[turn].nom + ' !');
+  await msg(players[1 - turn].nom + ' gagne par forfait.');
+  setup(); busy = false;
+});
+menu('quitter', quit);
+menu('regles', rulesBox);
+menu('apropos', () => { snd('microsoft'); aboutBox(); });
+
+/* ---------- launching and closing the program ---------- */
+const exe = $('#exe'), taskapp = $('#taskapp');
+function launch() {
+  if (!win.hidden) return;
+  init.hidden = true; jeu.hidden = true; mort.disabled = true;
+  win.hidden = false; taskapp.hidden = false; taskapp.classList.add('on'); $('#note').hidden = true;
+  snd('salut');
+  $('.mi').focus();
+}
+async function quit() {
+  if (!layer.hidden) return;
+  closeMenus();
+  await Promise.race([snd('byebye'), new Promise(r => setTimeout(r, 2000))]);
+  win.hidden = true; taskapp.hidden = true; busy = false; $('#note').hidden = false;
+  exe.focus();
+}
+exe.ondblclick = launch;
+exe.onkeydown = e => { if (e.key === 'Enter') launch(); };
+exe.onclick = () => { if (matchMedia('(pointer: coarse)').matches) launch(); };
+$('#close').onclick = quit;
+$('#min').onclick = () => { win.hidden = true; taskapp.classList.remove('on'); };
+taskapp.onclick = () => {
+  if (!layer.hidden) return;
+  if (win.hidden) { win.hidden = false; taskapp.classList.add('on'); }
+  else { win.hidden = true; taskapp.classList.remove('on'); }
+};
+exe.focus();
+}
+</script>
+</body>
+</html>
