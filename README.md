@@ -1,8 +1,13 @@
 # Puissance 4
 
+**Connect Four in Delphi 4, my first-year university project (May 2003).**
+
 <img src="docs/images/icon.png" width="64" align="right" alt="Application icon">
 
-A two-player **Connect Four** game ("Puissance 4" in French) for Windows, written with
+*Puissance 4* is the French name of Connect Four. The game and its interface are in French,
+as they were in 2003. The repository is named `connect-four-delphi` so it is easier to find.
+
+A two-player **Connect Four** game for Windows, written with
 **Borland Delphi 4** as a first-year university project (**DEUG MIAS 1**, academic year
 2002–2003). Its last source change was saved on **Thursday, 29 May 2003 at 21:01**.
 
