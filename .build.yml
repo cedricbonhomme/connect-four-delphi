@@ -14,15 +14,7 @@ tasks:
       fi
   - package: |
       cd connect-four-delphi
-      mkdir -p ../public/sons
-      cp -r web/. ../public/
-      for f in drop.wav STUPID.WAV VICTORY.WAV rire.wav COWARD.WAV BYEBYE.WAV Salut.wav; do
-        cp "sons/$f" ../public/sons/
-      done
-      sed -i 's#<meta name="sounds" content="../sons/">#<meta name="sounds" content="sons/">#' ../public/index.html
-      grep -q '<meta name="sounds" content="sons/">' ../public/index.html
-      cd ../public
-      tar -cvz . > ../site.tar.gz
+      tools/package-web.sh ../site.tar.gz
   - upload: |
       # Publish into $site/$path/ only, never over the rest of the site.
       if ! hut pages publish --help 2>&1 | grep -q -- '--subdirectory'; then

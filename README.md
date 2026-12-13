@@ -21,11 +21,41 @@ inside the compiled `.dcu` files (see [Dating](#dating-the-project)).
 
 ## Play it in your browser
 
-Play it online: **https://cedric.srht.site/connect-four-delphi/**
+**▶ Play it online: https://cedric.srht.site/connect-four-delphi/**
 
-`web/index.html` is a browser version of the game. It reproduces the 2003 window
-(same layout, bitmaps, sounds and French messages) on a small retro desktop. Serve the
-repository folder and open `web/`:
+This is a faithful browser version of the 2003 Delphi program, not a remake. It is built
+from the original files:
+
+- **Same window:** every panel, button, label and cell sits at the position and size stored
+  in the original `.dfm` forms, inside a 699×538 window with the same menus
+  (*Fichier* and *Aide*).
+- **Same graphics and sounds:** the three bitmaps from `IMAGES/`, the icon from
+  `Project2.res` and the WAV files from `sons/`, each played on the same event as in
+  `puissance4.pas`.
+- **Same text:** every message, label, the About box and the rules window are copied
+  word for word, including the original spelling.
+- **Same rules:** player 1 plays yellow and starts. In a match the loser of a game starts
+  the next one. The score display, the final verdict and *Mort subite* work as before.
+
+The window sits on a small retro desktop: double-click the icon, then choose
+**Fichier → Nouveau jeu**.
+
+**Differences from the original**
+
+- Bugs 1, 2, 5 and 6 from [Known bugs](#known-bugs) are fixed:
+  - a bad number of games shows the error message instead of crashing;
+  - each win is announced once;
+  - the score is hidden after a match;
+  - names are limited to 15 characters as you type.
+- A draw in a match is announced. The original reset the board silently.
+- The four sounds that were never in `sons/` are silent instead of the Windows default
+  sound.
+- Two additions: the keys `1`–`7` play a column, and the speaker icon in the taskbar mutes
+  the sound.
+
+### Run it locally
+
+Serve the repository folder and open `web/`:
 
 ```sh
 python3 -m http.server 8000     # then open http://localhost:8000/web/
@@ -33,15 +63,35 @@ python3 -m http.server 8000     # then open http://localhost:8000/web/
 
 Opening `web/index.html` directly from disk also works in most browsers.
 
-The online copy is deployed to Sourcehut Pages by `.build.yml` on every push to `main`
-(builds.sr.ht). It publishes `web/` and the sounds under `/connect-four-delphi/` only.
+### Rebuild the online page
 
-Double-click the icon, then choose **Fichier → Nouveau jeu**. The keys `1`–`7` also play a
-column. The game rules and messages follow the original code. Bugs 1, 2, 5 and 6 below are
-fixed: a bad number of games shows the error message, each win is announced once, the
-score is hidden after a match, and names are limited to 15 characters as you type. A
-draw in a match is now announced (the original reset the board silently). The four sounds
-that never existed are silent, and the speaker icon in the taskbar mutes the rest.
+The page is a static site on [Sourcehut Pages](https://srht.site/), published into the
+`/connect-four-delphi` subdirectory of `cedric.srht.site`. After changing `web/`:
+
+1. Install and set up [hut](https://sr.ht/~xenrox/hut/), the sr.ht command-line tool
+   (once):
+
+   ```sh
+   sudo apt install hut     # Debian; or: go install git.sr.ht/~xenrox/hut@latest
+   hut init                 # asks for a personal access token from meta.sr.ht
+   ```
+
+2. Package the site. `tools/package-web.sh` copies `web/` and the sounds it uses into
+   one archive, and points the page to `sons/` instead of `../sons/`:
+
+   ```sh
+   tools/package-web.sh /tmp/p4.tar.gz
+   ```
+
+3. Publish it. **Always pass `-s`**: without it, the archive replaces the whole
+   `cedric.srht.site` site:
+
+   ```sh
+   hut pages publish -d cedric.srht.site -s /connect-four-delphi /tmp/p4.tar.gz
+   ```
+
+`.build.yml` runs the same steps on builds.sr.ht for every push to `main`. builds.sr.ht
+needs a paid sr.ht account, so until then the page is published by hand as above.
 
 ---
 
@@ -223,12 +273,14 @@ Run the program from its own folder: images and sounds are loaded through relati
 
 ## Tools
 
-Python 3 scripts with no dependencies, used to produce this analysis:
+Python 3 scripts with no dependencies, used to produce this analysis, and a shell script
+that packages the web version:
 
 ```sh
 python3 tools/dcu_dates.py *.dcu                      # timestamps stored in the .dcu files
 python3 tools/dfm2txt.py docs/forms *.dfm             # binary forms → text (+ embedded bitmaps)
 python3 tools/bmp2png.py --scale 2 docs/images IMAGES/*.BMP  # bitmaps → PNG (×2; default ×4)
+tools/package-web.sh /tmp/p4.tar.gz                           # web version → archive for Sourcehut Pages
 ```
 
 ## About the Git history
