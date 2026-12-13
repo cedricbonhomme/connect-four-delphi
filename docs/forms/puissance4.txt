@@ -1,0 +1,519 @@
+object Form1: TForm1
+  Left = 245
+  Top = 162
+  Width = 699
+  Height = 538
+  Caption = 'Puissance 4'
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'MS Sans Serif'
+  Font.Style = []
+  Menu = MainMenu1
+  OldCreateOrder = False
+  Position = poDesktopCenter
+  OnClose = FormClose
+  OnCreate = FormCreate
+  PixelsPerInch = 96
+  TextHeight = 13
+  object PANINIT: TPanel
+    Left = 132
+    Top = 72
+    Width = 441
+    Height = 297
+    TabOrder = 0
+    Visible = False
+    object Label1: TLabel
+      Left = 8
+      Top = 64
+      Width = 84
+      Height = 13
+      Caption = 'Nom du joueur 1 :'
+    end
+    object Label2: TLabel
+      Left = 8
+      Top = 104
+      Width = 84
+      Height = 13
+      Caption = 'Nom du joueur 2 :'
+    end
+    object Image1: TImage
+      Left = 400
+      Top = 8
+      Width = 32
+      Height = 32
+      Picture.Data = <binary 3138 bytes>
+    end
+    object Button1: TButton
+      Left = 8
+      Top = 264
+      Width = 105
+      Height = 25
+      Caption = '&Valider'
+      TabOrder = 2
+      OnClick = Button1Click
+    end
+    object manche: TCheckBox
+      Left = 8
+      Top = 144
+      Width = 81
+      Height = 17
+      Alignment = taLeftJustify
+      Caption = 'Manche ?'
+      TabOrder = 0
+      OnClick = mancheClick
+    end
+    object Edit3: TEdit
+      Left = 112
+      Top = 144
+      Width = 137
+      Height = 21
+      Enabled = False
+      TabOrder = 1
+      Text = 'Entrer le nombre de parties'
+    end
+    object Button2: TButton
+      Left = 128
+      Top = 264
+      Width = 105
+      Height = 25
+      Caption = '&Réinitialiser'
+      TabOrder = 3
+      OnClick = Button2Click
+    end
+    object ComboBox1: TComboBox
+      Left = 112
+      Top = 64
+      Width = 137
+      Height = 21
+      ItemHeight = 13
+      Items.Strings = ["'Julien'", "'Mathieu'"]
+      TabOrder = 4
+    end
+    object ComboBox2: TComboBox
+      Left = 112
+      Top = 104
+      Width = 137
+      Height = 21
+      ItemHeight = 13
+      Items.Strings = ["'Julien'", "'Mathieu'"]
+      TabOrder = 5
+    end
+  end
+  object PANJEU: TPanel
+    Left = 40
+    Top = 32
+    Width = 585
+    Height = 433
+    TabOrder = 1
+    Visible = False
+    object img1: TImage
+      Left = 136
+      Top = 312
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img2: TImage
+      Left = 184
+      Top = 312
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img3: TImage
+      Left = 232
+      Top = 312
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img4: TImage
+      Left = 280
+      Top = 312
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img5: TImage
+      Left = 328
+      Top = 312
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img6: TImage
+      Left = 376
+      Top = 312
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img7: TImage
+      Left = 424
+      Top = 312
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img8: TImage
+      Left = 136
+      Top = 264
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img9: TImage
+      Left = 184
+      Top = 264
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img10: TImage
+      Left = 232
+      Top = 264
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img11: TImage
+      Left = 280
+      Top = 264
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img12: TImage
+      Left = 328
+      Top = 264
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img13: TImage
+      Left = 376
+      Top = 264
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img14: TImage
+      Left = 424
+      Top = 264
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img15: TImage
+      Left = 136
+      Top = 216
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img16: TImage
+      Left = 184
+      Top = 216
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img17: TImage
+      Left = 232
+      Top = 216
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img18: TImage
+      Left = 280
+      Top = 216
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img19: TImage
+      Left = 328
+      Top = 216
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img20: TImage
+      Left = 376
+      Top = 216
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img21: TImage
+      Left = 424
+      Top = 216
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img22: TImage
+      Left = 136
+      Top = 168
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img23: TImage
+      Left = 184
+      Top = 168
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img24: TImage
+      Left = 232
+      Top = 168
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img25: TImage
+      Left = 280
+      Top = 168
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img26: TImage
+      Left = 328
+      Top = 168
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img27: TImage
+      Left = 376
+      Top = 168
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img28: TImage
+      Left = 424
+      Top = 168
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img29: TImage
+      Left = 136
+      Top = 120
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img30: TImage
+      Left = 184
+      Top = 120
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img31: TImage
+      Left = 232
+      Top = 120
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img32: TImage
+      Left = 280
+      Top = 120
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img33: TImage
+      Left = 328
+      Top = 120
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img34: TImage
+      Left = 376
+      Top = 120
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img35: TImage
+      Left = 424
+      Top = 120
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img36: TImage
+      Left = 136
+      Top = 72
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img37: TImage
+      Left = 184
+      Top = 72
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img38: TImage
+      Left = 232
+      Top = 72
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img39: TImage
+      Left = 280
+      Top = 72
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img40: TImage
+      Left = 328
+      Top = 72
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img41: TImage
+      Left = 376
+      Top = 72
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object img42: TImage
+      Left = 424
+      Top = 72
+      Width = 50
+      Height = 50
+      Picture.Data = <binary 1530 bytes>
+    end
+    object Label3: TLabel
+      Left = 8
+      Top = 8
+      Width = 3
+      Height = 13
+    end
+    object Label4: TLabel
+      Left = 8
+      Top = 384
+      Width = 34
+      Height = 13
+      Caption = 'Score :'
+      Visible = False
+    end
+    object Label5: TLabel
+      Left = 8
+      Top = 400
+      Width = 3
+      Height = 13
+      Visible = False
+    end
+    object Bouton1: TButton
+      Left = 144
+      Top = 24
+      Width = 33
+      Height = 33
+      Caption = '1'
+      TabOrder = 0
+      OnClick = Bouton1Click
+    end
+    object Bouton2: TButton
+      Left = 192
+      Top = 24
+      Width = 33
+      Height = 33
+      Caption = '2'
+      TabOrder = 1
+      OnClick = Bouton2Click
+    end
+    object Bouton3: TButton
+      Left = 240
+      Top = 24
+      Width = 33
+      Height = 33
+      Caption = '3'
+      TabOrder = 2
+      OnClick = Bouton3Click
+    end
+    object Bouton4: TButton
+      Left = 288
+      Top = 24
+      Width = 33
+      Height = 33
+      Caption = '4'
+      TabOrder = 3
+      OnClick = Bouton4Click
+    end
+    object Bouton5: TButton
+      Left = 336
+      Top = 24
+      Width = 33
+      Height = 33
+      Caption = '5'
+      TabOrder = 4
+      OnClick = Bouton5Click
+    end
+    object Bouton6: TButton
+      Left = 384
+      Top = 24
+      Width = 33
+      Height = 33
+      Caption = '6'
+      TabOrder = 5
+      OnClick = Bouton6Click
+    end
+    object Bouton7: TButton
+      Left = 432
+      Top = 24
+      Width = 33
+      Height = 33
+      Caption = '7'
+      TabOrder = 6
+      OnClick = Bouton7Click
+    end
+  end
+  object MainMenu1: TMainMenu
+    object Fichier1: TMenuItem
+      Caption = '&Fichier'
+      object Nouveaujeu1: TMenuItem
+        Caption = '&Nouveau jeu'
+        OnClick = Nouveaujeu1Click
+      end
+      object Mortsubite1: TMenuItem
+        Caption = '&Mort subite'
+        Enabled = False
+        OnClick = Mortsubite1Click
+      end
+      object Quitter1: TMenuItem
+        Caption = '&Quitter'
+        OnClick = Quitter1Click
+      end
+    end
+    object Rglesdujeu1: TMenuItem
+      Caption = '&Aide'
+      object Rglesdujeu2: TMenuItem
+        Caption = '&Règles du jeu'
+        OnClick = Rglesdujeu2Click
+      end
+      object Apropos1: TMenuItem
+        Caption = '&A propos'
+        OnClick = Apropos1Click
+      end
+    end
+  end
+end

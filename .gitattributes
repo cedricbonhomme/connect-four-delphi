@@ -1,0 +1,14 @@
+# Original 2003 files: keep bytes exactly as-is (Windows-1252, CRLF)
+*.pas -text diff
+*.dpr -text diff
+*.cfg -text diff
+*.dof -text diff
+*.dfm binary
+*.DFM binary
+*.dcu binary
+*.res binary
+*.BMP binary
+*.bmp binary
+*.WAV binary
+*.wav binary
+*.png binary
