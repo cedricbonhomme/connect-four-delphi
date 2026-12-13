@@ -1,6 +1,6 @@
 """Convert 4/8/24-bit Windows .bmp files (and the 32x32 icon in a .res) to PNG, scaled x4.
 
-Usage: python3 tools/bmp2png.py OUTDIR file.bmp [...]
+Usage: python3 tools/bmp2png.py [--scale N] OUTDIR file.bmp [...]   (default scale: 4)
 """
 import struct,zlib,sys
 def readbmp(d):
@@ -24,10 +24,13 @@ def png(rows,fn,scale=4):
     ch=lambda t,b: struct.pack('>I',len(b))+t+b+struct.pack('>I',zlib.crc32(t+b)&0xffffffff)
     open(fn,'wb').write(b'\x89PNG\r\n\x1a\n'+ch(b'IHDR',struct.pack('>IIBBBBB',w*scale,h*scale,8,2,0,0,0))+ch(b'IDAT',zlib.compress(raw))+ch(b'IEND',b''))
 if __name__=='__main__':
-    for a in sys.argv[2:]:
+    args=sys.argv[1:]; scale=4
+    if args[0]=='--scale': scale=int(args[1]); args=args[2:]
+    outdir=args[0]
+    for a in args[1:]:
         d=open(a,'rb').read()
         if a.endswith('.res'):  # icon resource: BITMAPINFOHEADER at 0x40, fake BMP header
             i=d.index(b'\x28\x00\x00\x00\x20\x00\x00\x00\x40\x00')
             bi=d[i:i+40+16*4+512]; bi=bi[:8]+struct.pack('<i',32)+bi[12:]
             d=b'BM'+struct.pack('<IHHI',14+len(bi),0,0,14+40+64)+bi
-        import os; png(readbmp(d),os.path.join(sys.argv[1],os.path.basename(a)+'.png'))
+        import os; png(readbmp(d),os.path.join(outdir,os.path.basename(a)+'.png'),scale)

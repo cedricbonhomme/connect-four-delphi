@@ -2,7 +2,7 @@
 
 **Connect Four in Delphi 4, my first-year university project (May 2003).**
 
-<img src="docs/images/icon.png" width="64" align="right" alt="Application icon">
+![Application icon](docs/images/icon.png)
 
 *Puissance 4* is the French name of Connect Four. The game and its interface are in French,
 as they were in 2003. The repository is named `connect-four-delphi` so it is easier to find.
@@ -15,11 +15,9 @@ This repository holds the surviving files exactly as they were found. Nothing in
 original files has been changed. The Git history was rebuilt from the timestamps stored
 inside the compiled `.dcu` files (see [Dating](#dating-the-project)).
 
-<p>
-  <img src="docs/images/cadre.png" width="64" alt="Empty cell">
-  <img src="docs/images/jaune.png" width="64" alt="Yellow piece">
-  <img src="docs/images/rouge.png" width="64" alt="Red piece">
-</p>
+![Empty cell](docs/images/cadre.png)
+![Yellow piece](docs/images/jaune.png)
+![Red piece](docs/images/rouge.png)
 
 ---
 
@@ -205,7 +203,7 @@ Python 3 scripts with no dependencies, used to produce this analysis:
 ```sh
 python3 tools/dcu_dates.py *.dcu                      # timestamps stored in the .dcu files
 python3 tools/dfm2txt.py docs/forms *.dfm             # binary forms → text (+ embedded bitmaps)
-python3 tools/bmp2png.py docs/images IMAGES/*.BMP     # bitmaps → PNG (scaled ×4)
+python3 tools/bmp2png.py --scale 2 docs/images IMAGES/*.BMP  # bitmaps → PNG (×2; default ×4)
 ```
 
 ## About the Git history
