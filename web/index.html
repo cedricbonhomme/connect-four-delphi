@@ -192,7 +192,7 @@ try { muted = localStorage.getItem('p4-muted') === '1'; } catch (e) {}
 function snd(name) {
   if (current) { current.pause(); current = null; }
   const f = FILES[name];
-  if (!f || muted) return Promise.resolve();
+  if (!f || muted || !SND) return Promise.resolve();
   const a = cache[name] || (cache[name] = new Audio(SND + f));
   a.currentTime = 0; current = a;
   return new Promise(res => { a.onended = res; a.onerror = res; a.play().catch(res); });
@@ -208,6 +208,7 @@ $('#mute').onclick = () => {
   showMute();
 };
 showMute();
+if (!SND) $('#mute').hidden = true;   // a copy published without the sound files
 
 /* ---------- fit the 699×538 window to the screen ---------- */
 const stage = $('#stage');
