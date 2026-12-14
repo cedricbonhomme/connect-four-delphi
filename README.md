@@ -21,7 +21,7 @@ inside the compiled `.dcu` files (see [Dating](#dating-the-project)).
 
 ## Play it in your browser
 
-**▶ Play it online: https://cedric.srht.site/connect-four-delphi/**
+▶ Play it online: https://cedric.srht.site/connect-four-delphi
 
 This is a faithful browser version of the 2003 Delphi program, not a remake. It is built
 from the original files:
